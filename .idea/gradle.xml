@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/apps" />
+            <option value="$PROJECT_DIR$/apps/driver-app" />
+            <option value="$PROJECT_DIR$/apps/kafka-consumer" />
+            <option value="$PROJECT_DIR$/apps/rider-app" />
+            <option value="$PROJECT_DIR$/apps/rider-dashboard" />
+            <option value="$PROJECT_DIR$/apps/safety-dashboard" />
+            <option value="$PROJECT_DIR$/apps/sdk-event-pipeline" />
+            <option value="$PROJECT_DIR$/libs" />
+            <option value="$PROJECT_DIR$/libs/auth-core" />
+            <option value="$PROJECT_DIR$/libs/beckn-adapter" />
+            <option value="$PROJECT_DIR$/libs/events-core" />
+            <option value="$PROJECT_DIR$/libs/kafka-core" />
+            <option value="$PROJECT_DIR$/libs/maps-core" />
+            <option value="$PROJECT_DIR$/libs/metrics-core" />
+            <option value="$PROJECT_DIR$/libs/utils-core" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

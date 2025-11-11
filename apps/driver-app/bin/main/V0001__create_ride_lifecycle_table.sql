@@ -1,0 +1,39 @@
+---- V1__create_ride_lifecycle_tables.sql
+--
+---- Use driver-app schema
+--CREATE SCHEMA IF NOT EXISTS atlas_driver_offer_bpp;
+--
+---- This is the “driver side ride state” (mirrors what eventually the rider-app sees)
+--CREATE TABLE atlas_driver_offer_bpp.ride_state (
+--    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+--    booking_id UUID NOT NULL,  -- reference to booking in rider-app or cross-boundary ID
+--    driver_id UUID NOT NULL,
+--    status VARCHAR(50) NOT NULL,  -- e.g. NEW, ASSIGNED, IN_PROGRESS, COMPLETED, CANCELLED
+--    start_time TIMESTAMP WITH TIME ZONE,
+--    end_time TIMESTAMP WITH TIME ZONE,
+--    start_lat DOUBLE PRECISION,
+--    start_lon DOUBLE PRECISION,
+--    end_lat DOUBLE PRECISION,
+--    end_lon DOUBLE PRECISION,
+--    traveled_distance DOUBLE PRECISION DEFAULT 0,
+--    chargeable_distance DOUBLE PRECISION DEFAULT 0,
+--    fare NUMERIC(12,2) DEFAULT 0,
+--    currency VARCHAR(10) DEFAULT 'INR',
+--    otp_code VARCHAR(20),
+--    tracking_url TEXT,
+--    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+--    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+--    CONSTRAINT fk_ride_booking FOREIGN KEY (booking_id) REFERENCES atlas_app.booking(id)
+--);
+--
+---- Indexes
+--CREATE INDEX idx_ride_state_driver ON atlas_driver_offer_bpp.ride_state(driver_id);
+--CREATE INDEX idx_ride_state_booking ON atlas_driver_offer_bpp.ride_state(booking_id);
+--
+--
+---- keep track of how many buffered points persisted / last snap processed
+--CREATE TABLE atlas_driver_offer_bpp.ride_waypoint_meta (
+--    ride_id UUID PRIMARY KEY,
+--    last_processed_index INTEGER DEFAULT 0,
+--    last_update_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+--);

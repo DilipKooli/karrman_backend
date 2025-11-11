@@ -1,0 +1,118 @@
+spring:
+  security:
+    user:
+      name: admin
+      password: admin123
+  datasource:
+    url: jdbc:postgresql://localhost:5432/karrman
+    username: postgres
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    schemas: atlas_app, atlas_driver_offer_bpp, atlas_safety_dashboard
+  redis:
+    host: localhost
+    port: 6379
+    ttl-search-routes-loaded: 600
+    ttl-track-key: 300
+
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#    consumer:
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#    properties:
+#      security.protocol: PLAINTEXT
+#    kafka:
+#      bootstrap-servers: pkc-xxxxxx.us-central1.gcp.confluent.cloud:9092
+#      properties:
+#        sasl.mechanism: PLAIN
+#        security.protocol: SASL_SSL
+#        sasl.jaas.config: >
+#          org.apache.kafka.common.security.plain.PlainLoginModule required
+#          username="your_api_key"
+#          password="your_api_secret";
+#        schema.registry.url: https://psrc-xxxx.us-central1.gcp.confluent.cloud
+#        basic.auth.credentials.source: USER_INFO
+#        basic.auth.user.info: your_schema_user:your_schema_secret
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      schema.registry.url: http://localhost:8081
+      basic.auth.credentials.source: USER_INFO
+      basic.auth.user.info: test:test123  # dummy for local
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#  aws:
+#    s3:
+#      bucket: navachetana-bucket-dev
+#      region: ap-south-1
+#      accessKey: ${AWS_ACCESS_KEY_ID:}
+#      secretKey: ${AWS_SECRET_ACCESS_KEY:}
+aws:
+  s3:
+    bucket: navachetana-bucket-dev
+    region: ap-south-1
+    accessKey: test
+    secretKey: test
+    endpoint: http://localhost:4566
+
+logging:
+  level:
+    root: ERROR
+    com.karrman: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+
+
+server:
+  port: 8080
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true
+
+phonepe:
+  base-url: https://api-preprod.phonepe.com/apis/pg-sandbox       # Sandbox
+  merchant-id: YOUR_MERCHANT_ID
+  salt-key: YOUR_SALT_KEY                                          # keep secret
+  salt-index: "1"
+  callback-url: http://localhost:8080/payment/callback/phonepe     # public in prod
+  # optional defaults:
+  currency: INR

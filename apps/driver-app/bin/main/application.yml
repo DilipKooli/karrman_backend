@@ -1,0 +1,192 @@
+#server:
+#  port: 8081
+#
+#spring:
+#  application:
+#    name: driver-app
+#
+#  security:
+#    user:
+#      name: admin
+#      password: admin123
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/karrman
+#    username: postgres
+#    password: postgresql
+#    driver-class-name: org.postgresql.Driver
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: validate        # use "none" in prod
+#    show-sql: true
+#    properties:
+#      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+#      hibernate.format_sql: true
+#      hibernate.jdbc.time_zone: UTC
+#    open-in-view: false
+#
+#  flyway:
+#    enabled: true
+#    baseline-on-migrate: true
+#    default-schema: atlas_driver_offer_bpp
+#    schemas: [atlas_driver_offer_bpp]
+#    locations: classpath:db/migration
+#
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    properties:
+#      schema.registry.url: http://localhost:8081   # optional local Schema Registry
+#      basic.auth.credentials.source: USER_INFO
+#      basic.auth.user.info: test:test123           # dummy for local dev
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#    consumer:
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#
+#  redis:
+#    host: localhost
+#    port: 6379
+#
+#aws:
+#  s3:
+#    # localstack by default
+#    endpoint: http://localhost:4566
+#    region: ap-south-1
+#    bucket: navachetana-bucket-dev
+#    accessKey: test
+#    secretKey: test
+#
+#    # real AWS creds (kept commented until prod)
+#    # region: ap-south-1
+#    # bucket: navachetana-bucket-prod
+#    # accessKey: ${AWS_ACCESS_KEY_ID:}
+#    # secretKey: ${AWS_SECRET_ACCESS_KEY:}
+#    # endpoint: https://s3.ap-south-1.amazonaws.com
+#
+#logging:
+#  level:
+#    root: INFO
+#    com.karrman.driver: DEBUG
+#    org.springframework.web: INFO
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: driver-app
+
+#  security:
+#    user:
+#      name: admin
+#      password: admin123
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/karrman
+    username: postgres
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate           # ✅ "none" for prod, "update" only in dev
+    show-sql: true
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.format_sql: true
+      hibernate.jdbc.time_zone: UTC
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    default-schema: atlas_driver_offer_bpp
+    schemas: [atlas_driver_offer_bpp]
+    locations: classpath:db/migration
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    kafka:
+      consumer:
+        key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+        value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+        properties:
+          spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+          spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+          spring.json.trusted.packages: com.karrman.events
+          spring.json.value.default.type: com.karrman.events.PaymentEvent
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+        acks: all
+        retries: 3
+        linger.ms: 5
+    listener:
+      missing-topics-fatal: false
+      ack-mode: record
+    properties:
+      schema.registry.url: http://localhost:8081
+      basic.auth.credentials.source: USER_INFO
+      basic.auth.user.info: test:test123
+
+  redis:
+    host: localhost
+    port: 6379
+
+aws:
+  s3:
+    endpoint: http://localhost:4566        # ✅ localstack default
+    region: ap-south-1
+    bucket: navachetana-bucket-dev
+    accessKey: test
+    secretKey: test
+
+    # real AWS creds (prod)
+    # region: ap-south-1
+    # bucket: navachetana-bucket-prod
+    # accessKey: ${AWS_ACCESS_KEY_ID:}
+    # secretKey: ${AWS_SECRET_ACCESS_KEY:}
+    # endpoint: https://s3.ap-south-1.amazonaws.com
+
+logging:
+  level:
+    root: INFO
+    com.karrman.driver: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.security: DEBUG
+
+
+tracking:
+  live-ttl-seconds: 120
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true

@@ -1,0 +1,64 @@
+// ✅ buildscript must come first
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+}
+
+// ✅ Then plugins (if any root-level ones exist)
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.3' apply false
+}
+
+// ✅ Then global config for all subprojects
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+
+    configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.flywaydb' && details.requested.name == 'flyway-core') {
+                // Force PostgreSQL 17-compatible Flyway version
+                details.useVersion '10.18.2'
+            }
+        }
+    }
+}
+
+subprojects {
+    group = 'com.karrman'
+    version = '1.0.0'
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+
+    plugins.withId('org.flywaydb.flyway') {
+        flyway {
+            url = 'jdbc:postgresql://localhost:5432/karrman'
+            user = 'postgres'
+            password = 'postgresql'
+            cleanDisabled = false
+            baselineOnMigrate = true
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+        runtimeOnly 'org.postgresql:postgresql:42.7.3'
+
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+}
+
+subprojects {
+
+}
+
