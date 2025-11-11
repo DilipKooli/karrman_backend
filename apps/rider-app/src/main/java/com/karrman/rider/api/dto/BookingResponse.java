@@ -1,4 +1,4 @@
-package com.karrman.rider.dto;
+package com.karrman.rider.api.dto;
 
 import com.karrman.rider.domain.Booking;
 

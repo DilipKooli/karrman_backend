@@ -257,9 +257,9 @@
 //}
 
 
-package com.karrman.rider.controller;
+package com.karrman.rider.api.controller;
 
-import com.karrman.rider.dto.BookingResponse;
+import com.karrman.rider.api.dto.BookingResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.karrman.rider.exception.BookingNotFoundException;

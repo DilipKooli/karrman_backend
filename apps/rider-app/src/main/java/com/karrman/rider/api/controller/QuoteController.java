@@ -1,4 +1,4 @@
-package com.karrman.rider.controller;
+package com.karrman.rider.api.controller;
 
 import com.karrman.rider.domain.Quote;
 import com.karrman.rider.domain.SearchRequest;

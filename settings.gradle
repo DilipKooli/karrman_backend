@@ -2,16 +2,16 @@ rootProject.name = "karrman_backend"
 
 include(
         "libs:events-core",
-    "libs:auth-core",
-    "libs:maps-core",
-    "libs:metrics-core",
-    "libs:beckn-adapter",
-    "libs:kafka-core",
-    "libs:utils-core",
-    "apps:rider-app",
-    "apps:rider-dashboard",
-    "apps:driver-app",
-    "apps:safety-dashboard",
-    "apps:sdk-event-pipeline",
-    "apps:kafka-consumer"
+        "libs:auth-core",
+        "libs:maps-core",
+        "libs:metrics-core",
+        "libs:beckn-adapter",
+        "libs:kafka-core",
+        "libs:utils-core",
+        "apps:rider-app",
+        "apps:rider-dashboard",
+        "apps:driver-app",
+        "apps:safety-dashboard",
+        "apps:sdk-event-pipeline",
+        "apps:kafka-consumer"
 )

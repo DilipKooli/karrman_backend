@@ -1,6 +1,6 @@
-package com.karrman.rider.controller;
+package com.karrman.rider.api.controller;
 
-import com.karrman.rider.dto.LiveLocationView;
+import com.karrman.rider.api.dto.LiveLocationView;
 import com.karrman.rider.service.RiderTrackingService;
 import org.slf4j.*;
 import org.springframework.http.ResponseEntity;

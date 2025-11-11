@@ -2,6 +2,7 @@ package com.karrman.rider.domain;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @Entity
@@ -14,8 +15,12 @@ public class Rider {
 
     private String name;
 
-    @Column(name = "phone_number")
+    @Column(name = "phone_number", nullable = false, unique = true, length = 20)
     private String phoneNumber;
+
+    @Column(name = "updated_at")
+    private OffsetDateTime updatedAt;
+
 
     private String email;
 

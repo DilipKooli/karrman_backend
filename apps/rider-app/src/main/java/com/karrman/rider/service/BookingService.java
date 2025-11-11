@@ -213,7 +213,7 @@ package com.karrman.rider.service;
 import com.karrman.rider.domain.Booking;
 import com.karrman.rider.domain.Quote;
 import com.karrman.rider.domain.SearchRequest;
-import com.karrman.rider.dto.BookingResponse;
+import com.karrman.rider.api.dto.BookingResponse;
 import com.karrman.rider.enums.BookingStatus;
 import com.karrman.rider.events.BookingEventPublisher;
 import com.karrman.rider.exception.BookingNotFoundException;
@@ -236,13 +236,10 @@ import java.time.OffsetDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
-
-
 @Service
 public class BookingService {
 
     private static final Logger log = LoggerFactory.getLogger(BookingService.class);
-
     private final BookingRepository bookingRepository;
     private final QuoteRepository quoteRepository;
     private final DriverServiceClient driverServiceClient;

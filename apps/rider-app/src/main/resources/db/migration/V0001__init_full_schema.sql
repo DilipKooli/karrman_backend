@@ -138,16 +138,3 @@ CREATE TABLE atlas_app.idempotency_keys (
     last_updated TIMESTAMP DEFAULT now()
 );
 
--- =============================================================
--- TRIP TRANSACTION TABLE (PROVIDER / DRIVER OFFER)
--- =============================================================
-CREATE TABLE atlas_driver_offer_bpp.trip_transaction (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    trip_code VARCHAR(100),
-    driver_id VARCHAR(100),
-    vehicle_id VARCHAR(100),
-    trip_start_time TIMESTAMP,
-    trip_end_time TIMESTAMP,
-    status VARCHAR(30),
-    created_at TIMESTAMP DEFAULT now()
-);

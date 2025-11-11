@@ -1,38 +1,64 @@
-// ✅ buildscript must come first
+// --- build.gradle (root) ---
+
 buildscript {
+    repositories { mavenCentral() }
+}
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.3' apply false
+    id 'io.spring.dependency-management' version '1.1.4' apply false
+}
+
+ext {
+    springBootVersion = '3.3.3'
+}
+
+allprojects {
+    group = 'com.karrman'
+    version = '1.0.0'
+
     repositories {
         mavenCentral()
     }
 }
 
-// ✅ Then plugins (if any root-level ones exist)
-plugins {
-    id 'java'
-    id 'org.springframework.boot' version '3.3.3' apply false
-}
+/**
+ * Apply common config to ALL subprojects (apps and libs).
+ * Bring in the Spring Boot BOM so unversioned starters resolve correctly.
+ */
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
 
-// ✅ Then global config for all subprojects
-allprojects {
-    repositories {
-        mavenCentral()
+    // Import the Spring Boot dependency BOM so `implementation 'org.springframework.boot:...:'
+    // without versions works in library modules (no need to apply the Boot plugin here).
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
     }
 
     configurations.all {
         resolutionStrategy.eachDependency { details ->
             if (details.requested.group == 'org.flywaydb' && details.requested.name == 'flyway-core') {
-                // Force PostgreSQL 17-compatible Flyway version
-                details.useVersion '10.18.2'
+                details.useVersion '10.18.2' // Postgres 17–compatible
             }
         }
     }
+
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+        runtimeOnly 'org.postgresql:postgresql:42.7.3'
+    }
+
+    test {
+        useJUnitPlatform()
+    }
 }
 
+// Optional: keep your Flyway defaults here if you want them on all subprojects that apply the Flyway plugin.
 subprojects {
-    group = 'com.karrman'
-    version = '1.0.0'
-    apply plugin: 'java'
-    apply plugin: 'io.spring.dependency-management'
-
     plugins.withId('org.flywaydb.flyway') {
         flyway {
             url = 'jdbc:postgresql://localhost:5432/karrman'
@@ -42,23 +68,4 @@ subprojects {
             baselineOnMigrate = true
         }
     }
-
-    repositories {
-        mavenCentral()
-    }
-
-    dependencies {
-        testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
-        runtimeOnly 'org.postgresql:postgresql:42.7.3'
-
-    }
-
-    test {
-        useJUnitPlatform()
-    }
 }
-
-subprojects {
-
-}
-

@@ -1,6 +1,6 @@
 package com.karrman.rider.service;
 
-import com.karrman.rider.dto.LiveLocationView;
+import com.karrman.rider.api.dto.LiveLocationView;
 import org.slf4j.*;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;

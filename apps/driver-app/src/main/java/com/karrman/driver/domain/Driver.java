@@ -34,6 +34,13 @@ public class Driver {
     @Column(name = "updated_at", insertable = false)
     private OffsetDateTime updatedAt;
 
+    public Driver(Object o, Object o1, String s, Object o2, Object o3) {
+    }
+
+    public Driver() {
+
+    }
+
     @PrePersist
     void prePersist() {
         if (id == null) id = UUID.randomUUID();

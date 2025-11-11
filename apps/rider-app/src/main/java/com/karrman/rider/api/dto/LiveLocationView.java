@@ -1,4 +1,4 @@
-package com.karrman.rider.dto;
+package com.karrman.rider.api.dto;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;

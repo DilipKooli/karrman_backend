@@ -29,7 +29,7 @@
 //}
 
 
-package com.karrman.rider.controller;
+package com.karrman.rider.api.controller;
 
 import com.karrman.rider.service.CacheService;
 import org.springframework.context.annotation.Profile;
