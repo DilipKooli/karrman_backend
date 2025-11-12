@@ -1,8 +1,11 @@
 spring:
   security:
-    user:
-      name: admin
-      password: admin123
+    jwt:
+      issuer: "karrman"
+      secret: ${JWT_SECRET:dev-super-secret-min-32-chars-please-change}
+      access-token-ttl-minutes: 60
+      refresh-token-ttl-days: 15
+
   datasource:
     url: jdbc:postgresql://localhost:5432/karrman
     username: postgres
@@ -75,17 +78,14 @@ aws:
 
 logging:
   level:
-    root: ERROR
+    root: INFO
     com.karrman: DEBUG
-    org.springframework.web: DEBUG
+    org.springframework.web: INFO
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
-
-
-
+    org.springframework.security: DEBUG
 server:
   port: 8080
-
 
 management:
   endpoints:

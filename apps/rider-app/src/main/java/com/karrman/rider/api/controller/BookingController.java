@@ -328,7 +328,6 @@ public class BookingController {
             }
 
             return ResponseEntity.status(HttpStatus.CREATED).body(bookingResponse);
-
         } catch (IllegalArgumentException e) {
             log.error("🚫 Invalid UUID format for quoteId={}", quoteId, e);
             return ResponseEntity.badRequest().body(null);
@@ -348,7 +347,6 @@ public class BookingController {
     @GetMapping("/{bookingId}")
     @Operation(summary = "Get booking", description = "Retrieves booking details by id")
     public ResponseEntity<BookingResponse> getBooking(@PathVariable String bookingId) {
-
         log.info("🔍 Fetching booking details for bookingId={}", bookingId);
 
         try {

@@ -2,7 +2,7 @@
 -- SCHEMA INITIALIZATION
 -- =============================================================
 CREATE SCHEMA IF NOT EXISTS atlas_app;
-CREATE SCHEMA IF NOT EXISTS atlas_driver_offer_bpp;
+
 
 -- =============================================================
 -- RIDER TABLE

@@ -76,7 +76,6 @@ aws:
     secretKey: test
     endpoint: http://localhost:4566
 
-
 logging:
   level:
     root: INFO
