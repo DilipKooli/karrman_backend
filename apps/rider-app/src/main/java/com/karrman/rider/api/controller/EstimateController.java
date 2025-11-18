@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-
+import com.karrman.rider.dto.FareBreakdownDto;
 @RestController
 @RequestMapping("/estimate")
 @Tag(name = "Estimates", description = "Estimate selection and retrieval")
@@ -52,4 +52,17 @@ public class EstimateController {
                 "vehicleType", estimate.getVehicleType()
         ));
     }
+
+    @GetMapping("/estimate/breakdown/{searchId}")
+    @Operation(summary = "Get detailed fare breakdown", description = "Returns fare estimates with component-level breakdown for each tier")
+    public ResponseEntity<?> getFareBreakdown(@PathVariable UUID searchId) {
+        try {
+            List<FareBreakdownDto> breakdowns = estimateService.generateEstimatesWithBreakdown(searchId);
+            return ResponseEntity.ok(Map.of("searchId", searchId, "estimates", breakdowns));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
+        }
+    }
+
 }

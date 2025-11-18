@@ -26,7 +26,7 @@ public class RiderController {
     @PostMapping("/create")
     @Operation(summary = "Create rider", description = "Creates a new rider profile")
     public ResponseEntity<?> createRider(@RequestBody Map<String, String> req) {
-        String phoneNumber = req.getOrDefault("phoneNumber", "9999999999");
+        String phoneNumber = req.getOrDefault("mobileNumber", "9999999999");
 
         // ✅ Check if rider with this phone number already exists
         Optional<Rider> existing = riderRepository.findByPhoneNumber(phoneNumber);
@@ -39,7 +39,7 @@ public class RiderController {
         Rider r = new Rider();
         r.setName(req.getOrDefault("name", "Test Rider"));
         r.setPhoneNumber(phoneNumber);
-        r.setEmail(req.getOrDefault("email", "test@example.com"));
+//        r.setEmail(req.getOrDefault("email", "test@example.com"));
         riderRepository.save(r);
 
         return ResponseEntity.ok(Map.of("riderId", r.getId(), "name", r.getName()));

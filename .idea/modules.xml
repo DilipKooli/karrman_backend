@@ -4,7 +4,9 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/apps/driver-app/karrman_backend.apps.driver-app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/apps/driver-app/karrman_backend.apps.driver-app.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/apps/rider-app/karrman_backend.apps.rider-app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/apps/rider-app/karrman_backend.apps.rider-app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/apps/rider-dashboard/karrman_backend.apps.rider-dashboard.main.iml" filepath="$PROJECT_DIR$/.idea/modules/apps/rider-dashboard/karrman_backend.apps.rider-dashboard.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/libs/auth-core/karrman_backend.libs.auth-core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/libs/auth-core/karrman_backend.libs.auth-core.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/libs/events-core/karrman_backend.libs.events-core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/libs/events-core/karrman_backend.libs.events-core.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/libs/utils-core/karrman_backend.libs.utils-core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/libs/utils-core/karrman_backend.libs.utils-core.main.iml" />
     </modules>
   </component>
